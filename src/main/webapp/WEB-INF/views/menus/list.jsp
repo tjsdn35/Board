@@ -5,7 +5,28 @@
 <html>
 <head>
 <meta charset="UTF-8">
+
 <title>메뉴 목록</title>
+<link href="/css/common.css" rel="stylesheet">
+
+<style>
+   td { text-align: center; }
+   
+   tr:first-child {
+      background-color: #888;
+      font-weight: bold;      
+      td {
+         border-color:white;
+         color : white; 
+      }
+   }
+   
+   td[colspan="5"] {
+      text-align: right;      
+   } 
+
+</style>
+
 </head>
 <body>
    <main>

@@ -4,7 +4,23 @@
 <html>
 <head>
 <meta charset="UTF-8">
+
 <title>Insert title here</title>
+
+<link href="/css/common.css" rel="stylesheet">
+
+<style>
+   td {
+      text-align: center;      
+   }
+   td:nth-of-type(1) {  width:200px;  }
+   
+   input { width : 100%; }
+   input[type=submit] { width : 100px; }
+   
+
+</style>
+
 </head>
 <body>
 	<main>

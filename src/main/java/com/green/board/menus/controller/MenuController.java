@@ -35,14 +35,20 @@ public class MenuController {
 	}
 	
 	@RequestMapping("/Menus/Write")
-	public String write(MenuDto menuDto ) {
+	public String write(MenuDto menuDto, Model model) {
 		
 		// 넘어온 값
 		System.out.println(menuDto );
 		
 		// db 에 저장
 		menuMapper.insertMenu(menuDto );
+		
+		return "redirect:/Menus/List";
+		/*
+		List<MenuDto> menuList = menuMapper.getMenuList();
+        model.addAttribute("menuList", menuList);
 		return "menus/list";
+		*/
 	}
 	
 /*	public String write(String menu_id, String menu_name, int menu_seq) {
