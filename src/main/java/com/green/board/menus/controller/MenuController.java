@@ -4,11 +4,12 @@ import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.servlet.ModelAndView;
+
 import com.green.board.menus.dto.MenuDto;
 import com.green.board.menus.mapper.MenuMapper;
-
-import org.springframework.ui.Model;
 
 @Controller
 public class MenuController {
@@ -58,6 +59,46 @@ public class MenuController {
 		return "menus/list";
 	}
  */	
+	
+	@RequestMapping("/Menus/Delete")
+	public String delete(String  menu_id) {
+		
+		MenuDto menuDto = new MenuDto(menu_id, null, 0);
+
+		// menu_id 데이터를 삭제
+		menuMapper.deleteMenu( menuDto );
+		
+		return "redirect:/Menus/List";
+	}
+	
+	@RequestMapping("/Menus/UpdateForm")
+	public ModelAndView updateForm(String  menu_id) {
+		
+		// 넘어온 menu_id 로 수정할 데이터를 조회
+		// 넘겨줄 값
+		MenuDto menuDto = new MenuDto(menu_id, null, 0);
+		// menu : 조회된 메뉴
+		MenuDto menu = menuMapper.getMenu(menuDto);
+		
+		ModelAndView  mv = new ModelAndView();
+		mv.addObject("menu", menu );
+		mv.setViewName("menus/update");
+		
+		return mv;
+	}
+	
+	@RequestMapping("/Menus/Update")
+	public ModelAndView update( MenuDto menuDto ) {
+		
+		// 넘어온 정보로 db 를 수정
+		menuMapper.updateMenu( menuDto );
+		
+		// 수정후 목록으로 이동
+		ModelAndView mv = new ModelAndView();
+		mv.setViewName("redirect:/Menus/List");
+		
+		return mv;
+	}
 	
 	
 }
