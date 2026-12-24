@@ -100,5 +100,25 @@ public class MenuController {
 		return mv;
 	}
 	
+	@RequestMapping("/Menus/WriteForm2")
+	public ModelAndView writeForm2() {
+		ModelAndView mv = new ModelAndView();
+		mv.setViewName("/menus/write2");
+		return mv;
+	}
+	
+	@RequestMapping("/Menus/Write2")
+	public ModelAndView write2(String menu_name ) {
+		
+		// 넘어온 메뉴 이름으로 새로운 메뉴를 오라클에 추가한다
+		MenuDto menuDto = new MenuDto(null, menu_name, 0);
+		menuMapper.insertMenu2( menuDto );
+		
+		// 목록보기로 돌아간다
+		ModelAndView mv = new ModelAndView();
+		mv.setViewName("redirect:/Menus/List");
+		return mv;
+	}
+	
 	
 }

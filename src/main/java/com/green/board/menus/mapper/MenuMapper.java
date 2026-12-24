@@ -19,4 +19,7 @@ public interface MenuMapper {
 	
 	void updateMenu(MenuDto menuDto);
 
+	void insertMenu2(MenuDto menuDto);
+	
+
 }

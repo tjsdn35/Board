@@ -42,7 +42,8 @@
          
          <tr>
             <td colspan="5">
-               <a href="/Menus/WriteForm">새 메뉴 추가</a>
+               <a href="/Menus/WriteForm">새 메뉴 추가</a> &nbsp;&nbsp;&nbsp;
+               <a href="/Menus/WriteForm2">새 메뉴 추가2</a>
             </td>
          </tr>
          

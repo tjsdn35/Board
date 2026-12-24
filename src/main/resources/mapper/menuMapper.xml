@@ -61,6 +61,31 @@
     MENU_ID   = #{ menu_id   }
     
 </update>
+
+<select id="insertMenu2">
+
+INSERT INTO MENUS 
+(
+     MENU_ID,
+     MENU_NAME,
+     MENU_SEQ
+) 
+VALUES
+(
+    (
+    SELECT 'MENU' ||
+    TRIM(TO_CHAR(NVL(SUBSTR(MAX(MENU_ID), 5, 2), 0) + 1, '00'))
+    FROM MENUS
+    ),
+    #{ menu_name },
+    ( SELECT NVL(MAX(MENU_SEQ), 0) + 1 
+        FROM MENUS 
+    )
+)
+
+</select>
+  
+  
   
 </mapper>
 
